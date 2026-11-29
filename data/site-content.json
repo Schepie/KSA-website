@@ -119,20 +119,14 @@
       "#mainContent > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)": "KSA ZONHOVEN&nbsp;",
       "#mainContent > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)": "Elke zondag van 13u30 tot 17u00",
       "#mainContent > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)": "🏁 EVENEMENT VOORBIJ",
-      "#mainContent > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)": "HOLOLOOL&nbsp;",
-      "#mainContent > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)": "Dinsdag 10 november, vanaf 18h30&nbsp; Dijkbeemdenweg Zonhoven (Voorbij)",
+      "#mainContent > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)": "Sinterklaas op bezoek",
+      "#mainContent > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)": "<span class=\"\" style=\"color: rgb(87, 101, 126);\">Hoog bezoek bij de KSA!</span><span class=\"\" style=\"color: rgb(87, 101, 126);\"> Sinterklaas en zijn Pieten maken binnenkort een tussenstop aan ons KSA-lokaal om alle flinke leden te verrassen.</span>",
       "#nieuws > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)": "Wat gebeurt er bij KSA Zonhoven?",
       "#nieuws > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)": "NIEUWS &amp; EVENEMENTEN",
       "#nieuws > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)": "\n            Blijf op de hoogte van onze activiteiten, inschrijvingen, kienavond en spaghettidag!\n          ",
       "#groepen > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)": "Onze Leeftijdsgroepen",
       "#groepen > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)": "WELKE GROEP HOOR JIJ BIJ?",
       "#groepen > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)": "\n            KSA Zonhoven telt 5 enthousiaste leeftijdsgroepen en de leiding (+16). Klik op jouw groep of leeftijd en ontdek wat jouw bende doet!\n          ",
-      "#groepen > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)": "6-9 Jaar (Kabouters 💛)",
-      "#groepen > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(1)": "9-11 Jaar (Sloebers 🧡)",
-      "#groepen > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(3) > span:nth-of-type(1)": "10-12 Jaar (Roodkapjes ❤️)",
-      "#groepen > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(4) > span:nth-of-type(1)": "11-13 Jaar (Jim 💜)",
-      "#groepen > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(5) > span:nth-of-type(1)": "13-16 Jaar (Sim 🩵)",
-      "#groepen > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(6) > span:nth-of-type(1)": "16-17+ Jaar (Kim 💚)",
       "#agenda > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)": "Werkjaarplanning",
       "#agenda > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)": "OFFICIËLE KALENDER",
       "#agenda > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)": "\n            Bekijk hieronder de officiële kalender van KSA Zonhoven Meisjes voor het werkjaar.\n          ",
@@ -203,6 +197,16 @@
       "#leiding > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > p:nth-of-type(1)": "\n              Klaarstomen voor leiding, leefweek, triptrap en de grootste feesten van KSA organiseren!\n            ",
       "#leiding > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(2)": "Toekomst",
       "#leiding > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)": "Wie is wie?",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)": "KSA Lokalen",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)": "ZAALVERHURING VZW 'T HEEM",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)": "\n              Voor het huren van onze lokalen en zalen in Zonhoven kan je alle informatie, prijzen en kalender vinden via de officiële website van ons lokaalbeheer:\n            ",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)": "\n              <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=Dijkbeemdenweg+8,+3520+Zonhoven\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--ksa-blue); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;\" title=\"Navigeer naar KSA Lokaal Zonhoven via Google Maps\">\n                <span>📍 Dijkbeemdenweg 8, 3520 Zonhoven, België</span>\n                <span style=\"font-size: 0.82rem; background: var(--ksa-light-blue); padding: 3px 10px; border-radius: var(--radius-full); font-weight: 800;\">Navigeer →</span>\n              </a>\n            ",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(3)": "\n              ✉️ E-mail verhuur: <a href=\"mailto:heem.ksazonhoven@gmail.com\" style=\"color: var(--ksa-blue); text-decoration: underline;\">heem.ksazonhoven@gmail.com</a>\n            ",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(1)": "✔️ Ruime polyvalente feest- en speelzalen",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(2)": "✔️ Volledig uitgeruste professionele keuken &amp; sanitair",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(3)": "✔️ Grote buitenspeelweide vlakbij de Zonhovense natuur",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(4)": "✔️ Ruime parkeergelegenheid",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(5)": "✔️ Ideaal voor jeugdverenigingen, weekends en kampen",
       "#contact > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)": "Vragen of Kennismaken?",
       "#contact > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)": "NEEM CONTACT OP MET ONS",
       "#contact > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)": "\n            Twijfel je om je dochter in te schrijven of wil je praktische info? <br>Onze leiding staat voor je klaar!\n          ",
@@ -236,6 +240,8 @@
       "#leiding > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)": "images/WhatsApp Image 2026-11-03 at 17.46.16 (2).jpeg",
       "#leiding > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > img:nth-of-type(1)": "images/uploads/1793738334687_WhatsApp_Image_2026-11-03_at_17.46.16__1_.jpg",
       "#leiding > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > img:nth-of-type(1)": "images/uploads/1793740682690_WhatsApp_Image_2026-11-03_at_17.46.16.jpg",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > img:nth-of-type(1)": "images/theem_logo_card.jpg",
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > img:nth-of-type(1)": "images/theem.jpg",
       "#pwaDesktopBanner > img:nth-of-type(1)": "assets/icons/pwa-icon-192.png",
       "#pwaDesktopModal > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/pwa-icon-192.png"
     },
@@ -243,7 +249,7 @@
       "#mainContent > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)": {
         "href": "http://hololool.net",
         "text": "Hololool website",
-        "hidden": false
+        "hidden": true
       },
       "#groupResultBtn": {
         "href": "#info",
@@ -258,6 +264,11 @@
       "#leiding > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1)": {
         "href": "mailto:hoofdleiding.ksazonhoven@gmail.com",
         "text": "✉️ Stuur Fien een Mailtje",
+        "hidden": false
+      },
+      "#verhuring > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)": {
+        "href": "https://www.theem.be",
+        "text": "Surf naar www.theem.be →",
         "hidden": false
       }
     },
@@ -274,10 +285,10 @@
     "paspoortShowcaseHidden": false
   },
   "banner": {
-    "hidden": true,
-    "targetIso": "2026-11-10T17:00:00.000Z"
+    "hidden": false,
+    "targetIso": "2026-12-06T17:00:00.000Z"
   },
-  "updatedAt": "2026-11-29T11:54:11.586Z",
+  "updatedAt": "2026-11-29T12:09:31.344Z",
   "shortcutsHidden": false,
   "mobile": {
     "texts": {
