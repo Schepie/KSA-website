@@ -941,6 +941,14 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     if (isPaspoortShowcaseHidden !== undefined) {
       setPaspoortShowcaseHidden(isPaspoortShowcaseHidden);
     }
+
+    // 7e. Kookploeg sectie & menu-item zichtbaarheid
+    const isKookHidden = (state.kookHidden !== undefined)
+      ? state.kookHidden
+      : (state.desktop && state.desktop.kookHidden);
+    if (isKookHidden !== undefined) {
+      setKookSectionHidden(isKookHidden);
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -1372,16 +1380,25 @@ const KSA_GITHUB_EDITOR_CONFIG = {
 
       body:not(.ksa-edit-mode-active) .leiding-grid.ksa-section-hidden,
       body:not(.ksa-edit-mode-active) .paspoort-showcase.ksa-section-hidden,
-      body:not(.ksa-edit-mode-active) #leiding.ksa-section-hidden {
+      body:not(.ksa-edit-mode-active) #leiding.ksa-section-hidden,
+      body:not(.ksa-edit-mode-active) #kook.ksa-section-hidden,
+      body:not(.ksa-edit-mode-active) #navItemKook.ksa-section-hidden {
         display: none !important;
       }
       body.ksa-edit-mode-active .leiding-grid.ksa-section-hidden,
-      body.ksa-edit-mode-active .paspoort-showcase.ksa-section-hidden {
+      body.ksa-edit-mode-active .paspoort-showcase.ksa-section-hidden,
+      body.ksa-edit-mode-active #kook.ksa-section-hidden {
         opacity: 0.45 !important;
         filter: grayscale(0.45);
         outline: 2.5px dashed #e3001b !important;
         outline-offset: 6px;
         border-radius: 14px;
+      }
+      body.ksa-edit-mode-active #navItemKook.ksa-section-hidden {
+        opacity: 0.45 !important;
+        outline: 2px dashed #e3001b !important;
+        border-radius: 999px !important;
+        text-decoration: line-through !important;
       }
       .ksa-section-status-pill {
         display: inline-block;
@@ -1725,6 +1742,7 @@ const KSA_GITHUB_EDITOR_CONFIG = {
         <button type="button" class="ksa-dock-btn ksa-dock-btn-push" id="ksaBtnSendPush" title="Stuur direct een pushbericht naar alle smartphones via OneSignal" style="display:none;">📢 Pushbericht</button>
         <button type="button" class="ksa-dock-btn ksa-dock-btn-sec" id="ksaBtnEditTopbar" title="Pas de bovenste blauwe KSA-balk aan">📢 Topbalk</button>
         <button type="button" class="ksa-dock-btn ksa-dock-btn-sec" id="ksaBtnToggleBanner" title="Toon of verberg de Event Aftelbanner">🎯 Banner Aan/Uit</button>
+        <button type="button" class="ksa-dock-btn ksa-dock-btn-sec" id="ksaBtnToggleKook" title="Toon of verberg het menu-item Kook en de Kookploeg sectie">👩‍🍳 Kook Aan/Uit</button>
         <button type="button" class="ksa-dock-btn ksa-dock-btn-sec" id="ksaBtnChangePin" title="Wijzig het bewerkwachtwoord voor de hele leidingsploeg">🔑 Wachtwoord</button>
         <button type="button" class="ksa-dock-btn ksa-dock-btn-sec" id="ksaBtnGithubConfig" title="Stel GitHub toegangstoken in voor live publicatie">⚙️ GitHub Koppeling</button>
         <button type="button" class="ksa-dock-btn ksa-dock-btn-sec" id="ksaBtnResetEdits" title="Herstel standaard waarden">↩️ Reset</button>
@@ -1746,6 +1764,7 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     document.getElementById('ksaBtnSaveEdits').onclick = saveAllEditsToGithub;
     document.getElementById('ksaBtnExitEdit').onclick = disableEditMode;
     document.getElementById('ksaBtnToggleBanner').onclick = toggleBannerVisibility;
+    document.getElementById('ksaBtnToggleKook').onclick = toggleKookSectionVisibility;
     document.getElementById('ksaBtnChangePin').onclick = openChangePasswordModal;
     document.getElementById('ksaBtnGithubConfig').onclick = openGithubConfigModal;
     document.getElementById('ksaBtnResetEdits').onclick = resetAllEdits;
@@ -1754,6 +1773,8 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     if (isMobilePage) {
       const topbarBtn = document.getElementById('ksaBtnEditTopbar');
       if (topbarBtn) topbarBtn.style.display = 'none';
+      const kookDockBtn = document.getElementById('ksaBtnToggleKook');
+      if (kookDockBtn) kookDockBtn.style.display = 'none';
       const hintEl = dock.querySelector('.ksa-dock-hint');
       if (hintEl) {
         hintEl.innerHTML = '📱 <strong>Mobiele bewerk-modus:</strong> Wijzigingen in groepen, foto\'s en mobiele teksten worden gesynchroniseerd. De <strong>kalender</strong> wordt automatisch overgenomen van de desktop!';
@@ -2082,6 +2103,8 @@ const KSA_GITHUB_EDITOR_CONFIG = {
       '.leiding-desc',
       '.leiding-avatar-name',
       '.agenda-badge',
+      '.paspoort-showcase-title',
+      '.paspoort-showcase-subtitle',
       '.paspoort-card-badge',
       '.info-feature-icon',
       '.info-feature-card h3',
@@ -2176,6 +2199,8 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     applyGroupButtonsState();
     injectLeidingSectionsControlBars();
     updateLeidingSectionsVisibility();
+    injectKookControlBar();
+    updateKookSectionVisibility();
     injectCardEditTools();
     injectShortcutTools();
     injectTopbarEditTools();
@@ -2517,6 +2542,7 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     document.querySelectorAll('.ksa-shortcut-tools, .shortcut-tile-add').forEach(el => el.remove());
     updateShortcutsVisibility();
     updateLeidingSectionsVisibility();
+    updateKookSectionVisibility();
     applyGroupButtonsState();
 
     const mobHeaderBtn = document.getElementById('mobileEditTriggerBtn');
@@ -3435,6 +3461,101 @@ const KSA_GITHUB_EDITOR_CONFIG = {
   }
 
   // --------------------------------------------------------------------------
+  // 9C. KOOKPLOEG SECTIE & MENU-ITEM VERBERGEN / TONEN
+  // --------------------------------------------------------------------------
+  function updateKookSectionVisibility() {
+    const kookSection = document.getElementById('kook');
+    const navItemKook = document.getElementById('navItemKook');
+    if (!kookSection && !navItemKook) return;
+
+    const isHidden = (kookSection && kookSection.classList.contains('ksa-section-hidden'))
+      || (navItemKook && navItemKook.classList.contains('ksa-section-hidden'));
+
+    if (kookSection) {
+      kookSection.classList.toggle('ksa-section-hidden', isHidden);
+      kookSection.style.display = (!isEditMode && isHidden) ? 'none' : '';
+    }
+    if (navItemKook) {
+      navItemKook.classList.toggle('ksa-section-hidden', isHidden);
+      navItemKook.style.display = (!isEditMode && isHidden) ? 'none' : '';
+    }
+
+    const toggleBtn = document.getElementById('ksaToggleKookSectionBtn');
+    const statusPill = document.getElementById('ksaKookStatusPill');
+    if (toggleBtn) {
+      toggleBtn.innerHTML = isHidden ? '👁️ Kook tonen' : '🙈 Kook verbergen';
+      toggleBtn.className = isHidden ? 'ksa-mini-btn ksa-mini-btn-success' : 'ksa-mini-btn ksa-mini-btn-danger';
+      toggleBtn.title = isHidden
+        ? 'Toon het menu-item Kook en de Kookploeg sectie weer voor bezoekers'
+        : 'Verberg het menu-item Kook en de Kookploeg sectie voor bezoekers';
+    }
+    if (statusPill) {
+      statusPill.textContent = isHidden ? 'Verborgen voor bezoekers' : 'Zichtbaar';
+      statusPill.className = isHidden
+        ? 'ksa-section-status-pill ksa-section-status-hidden'
+        : 'ksa-section-status-pill ksa-section-status-visible';
+    }
+
+    const dockBtn = document.getElementById('ksaBtnToggleKook');
+    if (dockBtn) {
+      if (isHidden) {
+        dockBtn.innerHTML = '👩‍🍳 Kook: UIT (Verborgen)';
+        dockBtn.style.background = '#fee2e2';
+        dockBtn.style.color = '#991b1b';
+        dockBtn.style.borderColor = '#fca5a5';
+      } else {
+        dockBtn.innerHTML = '👩‍🍳 Kook: AAN (Zichtbaar)';
+        dockBtn.style.background = '#dcfce7';
+        dockBtn.style.color = '#166534';
+        dockBtn.style.borderColor = '#86efac';
+      }
+    }
+  }
+
+  function setKookSectionHidden(hidden) {
+    const kookSection = document.getElementById('kook');
+    const navItemKook = document.getElementById('navItemKook');
+    if (kookSection) kookSection.classList.toggle('ksa-section-hidden', !!hidden);
+    if (navItemKook) navItemKook.classList.toggle('ksa-section-hidden', !!hidden);
+    updateKookSectionVisibility();
+  }
+
+  function toggleKookSectionVisibility() {
+    const kookSection = document.getElementById('kook');
+    const navItemKook = document.getElementById('navItemKook');
+    const isHidden = (kookSection && kookSection.classList.contains('ksa-section-hidden'))
+      || (navItemKook && navItemKook.classList.contains('ksa-section-hidden'));
+    setKookSectionHidden(!isHidden);
+  }
+
+  function injectKookControlBar() {
+    const kookSection = document.getElementById('kook');
+    if (!kookSection || document.getElementById('ksaKookSectionControlBar')) return;
+    const container = kookSection.querySelector('.container') || kookSection;
+
+    const bar = document.createElement('div');
+    bar.id = 'ksaKookSectionControlBar';
+    bar.className = 'ksa-banner-edit-bar';
+    bar.innerHTML = `
+      <div>
+        👩‍🍳 <strong>Kookploeg (Menu-item 'Kook' &amp; Sectie):</strong>
+        <span id="ksaKookStatusPill" class="ksa-section-status-pill ksa-section-status-visible">Zichtbaar</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="ksa-mini-btn ksa-mini-btn-danger" id="ksaToggleKookSectionBtn">🙈 Kook verbergen</button>
+      </div>
+    `;
+    container.insertBefore(bar, container.firstChild);
+    document.getElementById('ksaToggleKookSectionBtn').onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleKookSectionVisibility();
+    };
+
+    updateKookSectionVisibility();
+  }
+
+  // --------------------------------------------------------------------------
   // 10. KAARTJES TOEVOEGEN (+), OP 'VOORBIJ' ZETTEN (🏁) OF VERWIJDEREN (🗑️)
   // --------------------------------------------------------------------------
   function openCalendarStickerModal(calItem) {
@@ -4202,7 +4323,8 @@ const KSA_GITHUB_EDITOR_CONFIG = {
       };
       tools.querySelector('[data-act="del"]').onclick = (e) => {
         e.stopPropagation();
-        if (document.querySelectorAll('.paspoort-grid .paspoort-card').length <= 1) {
+        const parentGrid = pCard.closest('.paspoort-grid');
+        if (parentGrid && parentGrid.querySelectorAll('.paspoort-card').length <= 1) {
           alert('Je moet minstens één paspoort behouden.');
           return;
         }
@@ -4345,7 +4467,7 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     };
 
     // Maak een schone kopie van de containers zonder contenteditable attributen (hoofdcontainers worden op desktop beheerd en live gesynchroniseerd naar mobiel)
-    const containerSelectors = isMobilePage ? ['.shortcuts-grid'] : ['#ksaTopbar', '.hero-cta-group', '.cal-grid', '.news-grid', '.paspoort-grid'];
+    const containerSelectors = isMobilePage ? ['.shortcuts-grid'] : ['#ksaTopbar', '.hero-cta-group', '.cal-grid', '.news-grid', '.paspoort-grid', '#kookGrid'];
     containerSelectors.forEach(sel => {
       const c = document.querySelector(sel);
       if (c) {
@@ -4358,15 +4480,15 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     });
 
     document.querySelectorAll('[contenteditable="true"]').forEach(el => {
-      // Sla geen teksten op die al in containers (.cal-grid, .paspoort-grid, .shortcuts-grid, ...) of groepen zitten
-      if (el.closest('#ksaTopbar, .hero-cta-group, .cal-grid, .news-grid, .paspoort-grid, .cal-list, .shortcuts-grid, #groupResultPerks, #mGroupTags, .quiz-pill-btn, .group-select-btn')) return;
+      // Sla geen teksten op die al in containers (.cal-grid, .paspoort-grid, #kookGrid, .shortcuts-grid, ...) of groepen zitten
+      if (el.closest('#ksaTopbar, .hero-cta-group, .cal-grid, .news-grid, .paspoort-grid, #kookGrid, .cal-list, .shortcuts-grid, #groupResultPerks, #mGroupTags, .quiz-pill-btn, .group-select-btn')) return;
       const sel = getUniqueSelector(el);
       if (sel && !isGroupManagedSelector(sel)) pageData.texts[sel] = el.innerHTML;
     });
 
     document.querySelectorAll('img.ksa-editable-img').forEach(img => {
-      // Sla geen foto's op die al in containers (.paspoort-grid, .cal-grid, ...) zitten om index-conflicten bij toevoegen te vermijden
-      if (img.closest('#ksaTopbar, .hero-cta-group, .cal-grid, .news-grid, .paspoort-grid, .cal-list')) return;
+      // Sla geen foto's op die al in containers (.paspoort-grid, #kookGrid, .cal-grid, ...) zitten om index-conflicten bij toevoegen te vermijden
+      if (img.closest('#ksaTopbar, .hero-cta-group, .cal-grid, .news-grid, .paspoort-grid, #kookGrid, .cal-list')) return;
       const sel = getUniqueSelector(img);
       if (isGroupManagedSelector(sel)) return;
       const srcVal = img.getAttribute('src') || '';
@@ -4376,7 +4498,7 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     });
 
     document.querySelectorAll(EDITABLE_LINK_SELECTOR).forEach(a => {
-      if (a.closest('#ksaTopbar, .hero-cta-group, .cal-grid, .news-grid, .paspoort-grid, .cal-list')) return;
+      if (a.closest('#ksaTopbar, .hero-cta-group, .cal-grid, .news-grid, .paspoort-grid, #kookGrid, .cal-list')) return;
       const sel = getUniqueSelector(a);
       if (sel) {
         const span = a.querySelector('span') || a;
@@ -4446,11 +4568,18 @@ const KSA_GITHUB_EDITOR_CONFIG = {
       if (pageData) pageData.leidingGridHidden = isLeidingGridHidden;
     }
 
-    const paspoortShowcaseEl = document.querySelector('.paspoort-showcase');
+    const paspoortShowcaseEl = document.querySelector('#leiding .paspoort-showcase');
     if (paspoortShowcaseEl) {
       const isPaspoortShowcaseHidden = paspoortShowcaseEl.classList.contains('ksa-section-hidden');
       fullState.paspoortShowcaseHidden = isPaspoortShowcaseHidden;
       if (pageData) pageData.paspoortShowcaseHidden = isPaspoortShowcaseHidden;
+    }
+
+    const kookSectionEl = document.getElementById('kook');
+    if (kookSectionEl) {
+      const isKookHidden = kookSectionEl.classList.contains('ksa-section-hidden');
+      fullState.kookHidden = isKookHidden;
+      if (pageData) pageData.kookHidden = isKookHidden;
     }
 
     fullState[pageKey] = pageData;

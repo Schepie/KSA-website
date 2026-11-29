@@ -220,13 +220,6 @@
     },
     "images": {
       "header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/ksa-logo-official.svg?v=blue",
-      "#navLinks > li:nth-of-type(1) > a:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/menu/nav_nieuws.png",
-      "#navLinks > li:nth-of-type(2) > a:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/menu/nav_groepen.png",
-      "#navLinks > li:nth-of-type(3) > a:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/menu/nav_kalender.png",
-      "#navLinks > li:nth-of-type(4) > a:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/menu/nav_info.png",
-      "#navLinks > li:nth-of-type(5) > a:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/menu/nav_leiding.png",
-      "#navLinks > li:nth-of-type(6) > a:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/menu/nav_verhuring.png",
-      "#navLinks > li:nth-of-type(7) > a:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/menu/nav_contact.png",
       "#mainContent > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > img:nth-of-type(1)": "images/ksakinderen.jpg",
       "#kalender-bord > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)": "assets/icons/ksa-logo-official.svg?v=blue",
       "#leiding > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)": "images/uploads/1793738334687_WhatsApp_Image_2026-11-03_at_17.46.16__1_.jpg",

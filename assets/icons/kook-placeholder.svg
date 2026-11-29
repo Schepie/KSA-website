@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="175" r="95" fill="#ffffff" opacity="0.85"/>
+  <!-- Chef Hat -->
+  <path d="M148,185 C128,175 130,145 152,140 C162,115 200,108 224,126 C248,122 268,144 258,168 C255,176 248,182 242,185 Z" fill="#0067b1"/>
+  <rect x="150" y="182" width="100" height="22" rx="6" fill="#e3001b"/>
+  <!-- Cooking pot / hearts -->
+  <text x="200" y="255" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#002b7f">KOOKPLOEG</text>
+  <text x="200" y="286" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#475569">Klik in Bewerk-modus om foto te kiezen</text>
+</svg>

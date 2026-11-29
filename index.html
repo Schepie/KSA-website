@@ -128,6 +128,12 @@
             <span>Leiding</span>
           </a>
         </li>
+        <li id="navItemKook">
+          <a href="#kook" class="nav-link">
+            <img src="assets/icons/menu/nav_kook.svg" alt="" class="nav-link-icon">
+            <span>Kook</span>
+          </a>
+        </li>
         <li>
           <a href="#verhuring" class="nav-link">
             <img src="assets/icons/menu/nav_verhuring.png" alt="" class="nav-link-icon">
@@ -841,6 +847,43 @@
       </div>
     </section>
 
+    <!-- KOOKPLOEG (Zelfde opbouw als Leiding, toonbaar/verbergbaar in Edit Mode) -->
+    <section class="section" id="kook">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Onze kookploeg</span>
+          <h2 class="section-title">DE ENTHOUSIASTE KOOKPLOEG</h2>
+          <p class="section-intro">
+            Tijdens weekends, kampen en evenementen zorgt onze fantastische kookploeg telkens weer voor de lekkerste maaltijden!
+          </p>
+        </div>
+
+        <div class="paspoort-showcase kook-showcase" style="margin-top: 0;">
+          <div class="paspoort-showcase-head">
+            <span class="section-eyebrow">Wie is wie?</span>
+            <h3 class="paspoort-showcase-title">👩‍🍳 KOOKPLOEG IN DE KIJKER</h3>
+            <p class="paspoort-showcase-subtitle">
+              Klik op een foto of paspoortje om onze koks en hun favoriete kampgerechten groot te bekijken!
+            </p>
+          </div>
+
+          <div class="paspoort-grid kook-grid" id="kookGrid">
+            <!-- 1. Kookploeg voorbeeldkaart 1 -->
+            <div class="paspoort-card gallery-item" title="Bekijk kookploeg lid 1">
+              <img src="assets/icons/kook-placeholder.svg" alt="Kookploeg lid 1">
+              <div class="paspoort-card-badge">🔍 Kookploeg &bull; Kok 1</div>
+            </div>
+
+            <!-- 2. Kookploeg voorbeeldkaart 2 -->
+            <div class="paspoort-card gallery-item" title="Bekijk kookploeg lid 2">
+              <img src="assets/icons/kook-placeholder.svg" alt="Kookploeg lid 2">
+              <div class="paspoort-card-badge">🔍 Kookploeg &bull; Kok 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- VERHURING ('T HEEM) (KSA.BE Themas Style) -->
     <section class="section section-alt" id="verhuring">
       <div class="container">
@@ -1150,6 +1193,6 @@
   <!-- Scripts -->
   <script src="js/html2canvas.min.js"></script>
   <script src="js/main.js?v=gh21"></script>
-  <script src="js/visual-editor.js?v=gh54"></script>
+  <script src="js/visual-editor.js?v=gh55"></script>
 </body>
 </html>
