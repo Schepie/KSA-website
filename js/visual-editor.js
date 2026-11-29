@@ -926,6 +926,21 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     if (isTopbarHidden !== undefined) {
       setTopbarSectionHidden(isTopbarHidden);
     }
+
+    // 7d. Leiding Overzichtskaarten & Leidingspaspoortjes zichtbaarheid op desktop
+    const isLeidingGridHidden = (state.leidingGridHidden !== undefined)
+      ? state.leidingGridHidden
+      : (state.desktop && state.desktop.leidingGridHidden);
+    if (isLeidingGridHidden !== undefined) {
+      setLeidingGridHidden(isLeidingGridHidden);
+    }
+
+    const isPaspoortShowcaseHidden = (state.paspoortShowcaseHidden !== undefined)
+      ? state.paspoortShowcaseHidden
+      : (state.desktop && state.desktop.paspoortShowcaseHidden);
+    if (isPaspoortShowcaseHidden !== undefined) {
+      setPaspoortShowcaseHidden(isPaspoortShowcaseHidden);
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -948,7 +963,14 @@ const KSA_GITHUB_EDITOR_CONFIG = {
         let nth = 1;
         while ((sib = sib.previousElementSibling)) {
           // Negeer tijdelijke editor-balken bij het tellen zodat selectors 100% stabiel blijven!
-          if (sib.id === 'ksaBannerControlBar' || sib.id === 'ksaGroupPillsControlBar' || sib.classList.contains('ksa-card-edit-tools')) {
+          if (
+            sib.id === 'ksaBannerControlBar' ||
+            sib.id === 'ksaGroupPillsControlBar' ||
+            sib.id === 'ksaLeidingGridControlBar' ||
+            sib.id === 'ksaPaspoortShowcaseControlBar' ||
+            sib.classList.contains('ksa-banner-edit-bar') ||
+            sib.classList.contains('ksa-card-edit-tools')
+          ) {
             continue;
           }
           if (sib.nodeName.toLowerCase() === selector) nth++;
@@ -1345,6 +1367,42 @@ const KSA_GITHUB_EDITOR_CONFIG = {
       }
       .ksa-mini-btn:hover { background: #0055a5; color: #fff; border-color: #0055a5; }
       .ksa-mini-btn-danger:hover { background: #e3001b; color: #fff; border-color: #e3001b; }
+      .ksa-mini-btn-success { background: #16a34a !important; color: #ffffff !important; border-color: #15803d !important; }
+      .ksa-mini-btn-success:hover { background: #15803d !important; color: #ffffff !important; }
+
+      body:not(.ksa-edit-mode-active) .leiding-grid.ksa-section-hidden,
+      body:not(.ksa-edit-mode-active) .paspoort-showcase.ksa-section-hidden,
+      body:not(.ksa-edit-mode-active) #leiding.ksa-section-hidden {
+        display: none !important;
+      }
+      body.ksa-edit-mode-active .leiding-grid.ksa-section-hidden,
+      body.ksa-edit-mode-active .paspoort-showcase.ksa-section-hidden {
+        opacity: 0.45 !important;
+        filter: grayscale(0.45);
+        outline: 2.5px dashed #e3001b !important;
+        outline-offset: 6px;
+        border-radius: 14px;
+      }
+      .ksa-section-status-pill {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 9px;
+        border-radius: 999px;
+        margin-left: 8px;
+        vertical-align: middle;
+        text-transform: uppercase;
+      }
+      .ksa-section-status-visible {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #86efac;
+      }
+      .ksa-section-status-hidden {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fca5a5;
+      }
 
       .ksa-banner-edit-bar {
         display: none;
@@ -2045,6 +2103,8 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     updateBannerButtonState();
     injectGroupPillsControlBar();
     applyGroupButtonsState();
+    injectLeidingSectionsControlBars();
+    updateLeidingSectionsVisibility();
     injectCardEditTools();
     injectShortcutTools();
     injectTopbarEditTools();
@@ -2152,6 +2212,7 @@ const KSA_GITHUB_EDITOR_CONFIG = {
 
     document.querySelectorAll('.ksa-shortcut-tools, .shortcut-tile-add').forEach(el => el.remove());
     updateShortcutsVisibility();
+    updateLeidingSectionsVisibility();
     applyGroupButtonsState();
 
     const mobHeaderBtn = document.getElementById('mobileEditTriggerBtn');
@@ -2926,6 +2987,147 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     if (mobileCard) mobileCard.style.display = isHidden ? '' : 'none';
 
     updateBannerButtonState();
+  }
+
+  // --------------------------------------------------------------------------
+  // 9B. LEIDING ONDERDELEN VERBERGEN / TONEN (OVERZICHTSKAARTEN & PASPOORTJES)
+  // --------------------------------------------------------------------------
+  function updateLeidingSectionsVisibility() {
+    const grid = document.querySelector('.leiding-grid');
+    const showcase = document.querySelector('.paspoort-showcase');
+    const leidingSection = document.getElementById('leiding');
+
+    const gridHidden = grid ? grid.classList.contains('ksa-section-hidden') : false;
+    const showcaseHidden = showcase ? showcase.classList.contains('ksa-section-hidden') : false;
+
+    if (grid) {
+      grid.style.display = (!isEditMode && gridHidden) ? 'none' : '';
+    }
+
+    if (showcase) {
+      showcase.style.display = (!isEditMode && showcaseHidden) ? 'none' : '';
+      if (!isEditMode && gridHidden && !showcaseHidden) {
+        showcase.style.marginTop = '0px';
+      } else {
+        showcase.style.marginTop = '';
+      }
+    }
+
+    // Als zowel de overzichtskaarten als de paspoortjes verborgen zijn, verberg buiten Edit Mode ook de lege sectiekop
+    const bothHidden = !!(grid && showcase && gridHidden && showcaseHidden);
+    if (leidingSection) {
+      leidingSection.classList.toggle('ksa-section-hidden', bothHidden);
+      leidingSection.style.display = (!isEditMode && bothHidden) ? 'none' : '';
+    }
+
+    const gridBtn = document.getElementById('ksaToggleLeidingGridBtn');
+    const gridPill = document.getElementById('ksaLeidingGridStatusPill');
+    if (gridBtn) {
+      gridBtn.innerHTML = gridHidden ? '👁️ Dit gedeelte tonen' : '🙈 Dit gedeelte verbergen';
+      gridBtn.className = gridHidden ? 'ksa-mini-btn ksa-mini-btn-success' : 'ksa-mini-btn ksa-mini-btn-danger';
+      gridBtn.title = gridHidden
+        ? 'Toon de leiding-overzichtskaarten weer voor bezoekers'
+        : 'Verberg de leiding-overzichtskaarten voor bezoekers';
+    }
+    if (gridPill) {
+      gridPill.textContent = gridHidden ? 'Verborgen voor bezoekers' : 'Zichtbaar';
+      gridPill.className = gridHidden
+        ? 'ksa-section-status-pill ksa-section-status-hidden'
+        : 'ksa-section-status-pill ksa-section-status-visible';
+    }
+
+    const showBtn = document.getElementById('ksaTogglePaspoortShowcaseBtn');
+    const showPill = document.getElementById('ksaPaspoortShowcaseStatusPill');
+    if (showBtn) {
+      showBtn.innerHTML = showcaseHidden ? '👁️ Dit gedeelte tonen' : '🙈 Dit gedeelte verbergen';
+      showBtn.className = showcaseHidden ? 'ksa-mini-btn ksa-mini-btn-success' : 'ksa-mini-btn ksa-mini-btn-danger';
+      showBtn.title = showcaseHidden
+        ? 'Toon de leidingspaspoortjes weer voor bezoekers'
+        : 'Verberg de leidingspaspoortjes voor bezoekers';
+    }
+    if (showPill) {
+      showPill.textContent = showcaseHidden ? 'Verborgen voor bezoekers' : 'Zichtbaar';
+      showPill.className = showcaseHidden
+        ? 'ksa-section-status-pill ksa-section-status-hidden'
+        : 'ksa-section-status-pill ksa-section-status-visible';
+    }
+  }
+
+  function setLeidingGridHidden(hidden) {
+    const grid = document.querySelector('.leiding-grid');
+    if (grid) {
+      grid.classList.toggle('ksa-section-hidden', !!hidden);
+    }
+    updateLeidingSectionsVisibility();
+  }
+
+  function toggleLeidingGridVisibility() {
+    const grid = document.querySelector('.leiding-grid');
+    const isHidden = grid ? grid.classList.contains('ksa-section-hidden') : false;
+    setLeidingGridHidden(!isHidden);
+  }
+
+  function setPaspoortShowcaseHidden(hidden) {
+    const showcase = document.querySelector('.paspoort-showcase');
+    if (showcase) {
+      showcase.classList.toggle('ksa-section-hidden', !!hidden);
+    }
+    updateLeidingSectionsVisibility();
+  }
+
+  function togglePaspoortShowcaseVisibility() {
+    const showcase = document.querySelector('.paspoort-showcase');
+    const isHidden = showcase ? showcase.classList.contains('ksa-section-hidden') : false;
+    setPaspoortShowcaseHidden(!isHidden);
+  }
+
+  function injectLeidingSectionsControlBars() {
+    const grid = document.querySelector('.leiding-grid');
+    if (grid && !document.getElementById('ksaLeidingGridControlBar')) {
+      const bar1 = document.createElement('div');
+      bar1.id = 'ksaLeidingGridControlBar';
+      bar1.className = 'ksa-banner-edit-bar';
+      bar1.innerHTML = `
+        <div>
+          👑 <strong>Leiding Overzichtskaarten (Hoofdleiding &amp; Groepen):</strong>
+          <span id="ksaLeidingGridStatusPill" class="ksa-section-status-pill ksa-section-status-visible">Zichtbaar</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="ksa-mini-btn ksa-mini-btn-danger" id="ksaToggleLeidingGridBtn">🙈 Dit gedeelte verbergen</button>
+        </div>
+      `;
+      grid.parentElement.insertBefore(bar1, grid);
+      document.getElementById('ksaToggleLeidingGridBtn').onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleLeidingGridVisibility();
+      };
+    }
+
+    const showcase = document.querySelector('.paspoort-showcase');
+    if (showcase && !document.getElementById('ksaPaspoortShowcaseControlBar')) {
+      const bar2 = document.createElement('div');
+      bar2.id = 'ksaPaspoortShowcaseControlBar';
+      bar2.className = 'ksa-banner-edit-bar';
+      bar2.style.marginTop = '32px';
+      bar2.innerHTML = `
+        <div>
+          🌟 <strong>Leidingspaspoortjes in de Kijker:</strong>
+          <span id="ksaPaspoortShowcaseStatusPill" class="ksa-section-status-pill ksa-section-status-visible">Zichtbaar</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="ksa-mini-btn ksa-mini-btn-danger" id="ksaTogglePaspoortShowcaseBtn">🙈 Dit gedeelte verbergen</button>
+        </div>
+      `;
+      showcase.parentElement.insertBefore(bar2, showcase);
+      document.getElementById('ksaTogglePaspoortShowcaseBtn').onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        togglePaspoortShowcaseVisibility();
+      };
+    }
+
+    updateLeidingSectionsVisibility();
   }
 
   // --------------------------------------------------------------------------
@@ -3930,6 +4132,20 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     const isTopbarHidden = topbarEl ? topbarEl.classList.contains('ksa-section-hidden') : false;
     fullState.topbarHidden = isTopbarHidden;
     if (pageData) pageData.topbarHidden = isTopbarHidden;
+
+    const leidingGridEl = document.querySelector('.leiding-grid');
+    if (leidingGridEl) {
+      const isLeidingGridHidden = leidingGridEl.classList.contains('ksa-section-hidden');
+      fullState.leidingGridHidden = isLeidingGridHidden;
+      if (pageData) pageData.leidingGridHidden = isLeidingGridHidden;
+    }
+
+    const paspoortShowcaseEl = document.querySelector('.paspoort-showcase');
+    if (paspoortShowcaseEl) {
+      const isPaspoortShowcaseHidden = paspoortShowcaseEl.classList.contains('ksa-section-hidden');
+      fullState.paspoortShowcaseHidden = isPaspoortShowcaseHidden;
+      if (pageData) pageData.paspoortShowcaseHidden = isPaspoortShowcaseHidden;
+    }
 
     fullState[pageKey] = pageData;
     fullState.banner = {
