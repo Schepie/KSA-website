@@ -315,7 +315,11 @@ function initGroupTabs() {
     if (leadersEl) leadersEl.textContent = data.leaders;
 
     if (tagsEl) {
-      tagsEl.innerHTML = data.tags.map(t => `<span class="group-tag">${t}</span>`).join('');
+      tagsEl.setAttribute('data-active-group', groupKey);
+      tagsEl.innerHTML = (data.tags || []).map(t => `<span class="group-tag">${t}</span>`).join('');
+      if (typeof window.ksaEnhanceGroupPerks === 'function') {
+        window.ksaEnhanceGroupPerks();
+      }
     }
 
     if (viewLeadersBtn) {
@@ -335,6 +339,9 @@ function initGroupTabs() {
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
+      if (typeof window.ksaSyncCurrentGroup === 'function') {
+        window.ksaSyncCurrentGroup();
+      }
       buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const groupKey = btn.getAttribute('data-group');

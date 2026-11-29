@@ -211,6 +211,10 @@ function initGroupQuiz() {
 
   pills.forEach(pill => {
     pill.addEventListener('click', () => {
+      if (typeof window.ksaSyncCurrentGroup === 'function') {
+        window.ksaSyncCurrentGroup();
+      }
+
       pills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
 
@@ -249,15 +253,20 @@ function initGroupQuiz() {
         const perksContainer = document.getElementById('groupResultPerks');
         if (perksContainer) {
           perksContainer.innerHTML = '';
-          data.perks.forEach(perk => {
+          (data.perks || []).forEach(perk => {
             const span = document.createElement('span');
             span.className = 'group-tag-pill';
-            span.innerText = '✨ ' + perk;
+            const cleanPerk = String(perk || '').trim();
+            span.innerText = cleanPerk.startsWith('✨') ? cleanPerk : ('✨ ' + cleanPerk);
             perksContainer.appendChild(span);
           });
         }
 
         applyGroupColors(groupKey);
+
+        if (typeof window.ksaEnhanceGroupPerks === 'function') {
+          window.ksaEnhanceGroupPerks();
+        }
 
         card.style.opacity = '1';
         card.style.transform = 'translateY(0)';

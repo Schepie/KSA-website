@@ -1404,6 +1404,77 @@ const KSA_GITHUB_EDITOR_CONFIG = {
         border: 1px solid #fca5a5;
       }
 
+      body.ksa-edit-mode-active .group-tag-pill,
+      body.ksa-edit-mode-active .group-tag {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        outline: 1.5px dashed #0055a5 !important;
+        outline-offset: 2px !important;
+        padding-right: 6px !important;
+        position: relative !important;
+        transition: outline 0.15s, background-color 0.15s !important;
+      }
+      body.ksa-edit-mode-active .group-tag-pill:hover,
+      body.ksa-edit-mode-active .group-tag:hover {
+        outline: 2px solid #e3001b !important;
+        background-color: #fef3c7 !important;
+      }
+      body.ksa-edit-mode-active .ksa-perk-text {
+        outline: none !important;
+        cursor: text !important;
+        min-width: 28px !important;
+        display: inline-block !important;
+      }
+      .ksa-perk-del-btn {
+        display: none;
+      }
+      body.ksa-edit-mode-active .ksa-perk-del-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 18px !important;
+        height: 18px !important;
+        border-radius: 50% !important;
+        border: none !important;
+        background: #fee2e2 !important;
+        color: #b91c1c !important;
+        font-size: 10px !important;
+        font-weight: 800 !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
+        transition: all 0.15s !important;
+      }
+      body.ksa-edit-mode-active .ksa-perk-del-btn:hover {
+        background: #e3001b !important;
+        color: #ffffff !important;
+        transform: scale(1.15) !important;
+      }
+      .ksa-btn-add-perk {
+        display: none;
+      }
+      body.ksa-edit-mode-active .ksa-btn-add-perk {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+        background: rgba(0, 85, 165, 0.08) !important;
+        color: #0055a5 !important;
+        border: 1.5px dashed #0055a5 !important;
+        border-radius: 999px !important;
+        padding: 4px 12px !important;
+        font-size: 0.78rem !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+        transition: all 0.15s !important;
+      }
+      body.ksa-edit-mode-active .ksa-btn-add-perk:hover {
+        background: #0055a5 !important;
+        color: #ffffff !important;
+        transform: translateY(-1px) !important;
+      }
+
       .ksa-banner-edit-bar {
         display: none;
         align-items: center;
@@ -2006,7 +2077,6 @@ const KSA_GITHUB_EDITOR_CONFIG = {
       '#groupResultAge',
       '#groupResultTagline',
       '#groupResultDesc',
-      '.group-tag-pill',
       '.leiding-name',
       '.leiding-role-tag',
       '.leiding-desc',
@@ -2040,7 +2110,6 @@ const KSA_GITHUB_EDITOR_CONFIG = {
       '#mGroupAge',
       '#mGroupTagline',
       '#mGroupDesc',
-      '.group-tag',
       '.hoofd-name',
       '.hoofd-desc',
       '.leader-card-name',
@@ -2056,6 +2125,7 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     });
 
     bindGroupLiveSync();
+    enhanceGroupPerksForEditMode();
 
     document.querySelectorAll('img').forEach(img => {
       if (img.closest('.ksa-editor-dock') || img.closest('.nav-item-icon-wrap')) return;
@@ -2143,38 +2213,271 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     });
   }
 
-  function bindGroupLiveSync() {
-    const syncCurrentDesktopGroup = () => {
-      if (!isEditMode || !window.groupData) return;
-      const card = document.getElementById('groupResultCard');
-      const activeKey = (card && card.getAttribute('data-active-group')) || 'kabouters';
-      const g = window.groupData[activeKey];
-      if (!g) return;
+  let isEnhancingPerks = false;
 
+  function syncCurrentGroupToData() {
+    if (!isEditMode) return;
+
+    // 1. Desktop groep synchroniseren
+    const card = document.getElementById('groupResultCard');
+    const activeDesktopPill = document.querySelector('.quiz-pill-btn.active');
+    const desktopKey = (card && card.getAttribute('data-active-group')) || (activeDesktopPill && activeDesktopPill.getAttribute('data-group')) || 'kabouters';
+    const dg = window.groupData && window.groupData[desktopKey];
+
+    if (dg && card) {
       const nameEl = document.getElementById('groupResultName');
       const ageEl = document.getElementById('groupResultAge');
       const tagEl = document.getElementById('groupResultTagline');
       const descEl = document.getElementById('groupResultDesc');
-      const perksEls = document.querySelectorAll('#groupResultPerks .group-tag-pill');
+      const perksContainer = document.getElementById('groupResultPerks');
 
-      if (nameEl) g.name = nameEl.innerText.trim();
-      if (ageEl) g.ageRange = ageEl.innerText.trim();
-      if (tagEl) g.tagline = tagEl.innerText.trim();
-      if (descEl) g.desc = descEl.innerText.trim();
-      if (perksEls.length > 0) {
-        g.perks = Array.from(perksEls).map(s => s.innerText.replace(/^✨\s*/, '').trim()).filter(Boolean);
+      if (nameEl) dg.name = nameEl.innerText.trim();
+      if (ageEl) dg.ageRange = ageEl.innerText.trim();
+      if (tagEl) dg.tagline = tagEl.innerText.trim();
+      if (descEl) dg.desc = descEl.innerText.trim();
+      if (perksContainer) {
+        const perksEls = perksContainer.querySelectorAll('.group-tag-pill');
+        dg.perks = Array.from(perksEls).map(pill => {
+          const txtEl = pill.querySelector('.ksa-perk-text');
+          const raw = txtEl ? txtEl.innerText : pill.innerText;
+          return raw.replace(/✕/g, '').replace(/^✨\s*/, '').trim();
+        }).filter(Boolean);
       }
-    };
+      if (window.mobileGroupData && window.mobileGroupData[desktopKey]) {
+        window.mobileGroupData[desktopKey].name = dg.name;
+        window.mobileGroupData[desktopKey].age = dg.ageRange;
+        window.mobileGroupData[desktopKey].tagline = dg.tagline;
+        window.mobileGroupData[desktopKey].desc = dg.desc;
+        if (dg.perks) {
+          window.mobileGroupData[desktopKey].tags = dg.perks.map(p => p.startsWith('✨') ? p : `✨ ${p}`);
+        }
+      }
+    }
 
-    ['groupResultName', 'groupResultAge', 'groupResultTagline', 'groupResultDesc', 'groupResultPerks'].forEach(id => {
+    // 2. Mobiele groep synchroniseren
+    const mTagsContainer = document.getElementById('mGroupTags');
+    const activeMobBtn = document.querySelector('.group-select-btn.active');
+    const mobKey = (mTagsContainer && mTagsContainer.getAttribute('data-active-group')) || (activeMobBtn && activeMobBtn.getAttribute('data-group')) || 'kabouters';
+    const mNameEl = document.getElementById('mGroupName');
+    const mAgeEl = document.getElementById('mGroupAge');
+    const mTagEl = document.getElementById('mGroupTagline');
+    const mDescEl = document.getElementById('mGroupDesc');
+
+    if (mNameEl || mTagsContainer) {
+      const newName = mNameEl ? mNameEl.innerText.trim() : '';
+      const newAge = mAgeEl ? mAgeEl.innerText.trim() : '';
+      const newTagline = mTagEl ? mTagEl.innerText.trim() : '';
+      const newDesc = mDescEl ? mDescEl.innerText.trim() : '';
+      let newPerks = null;
+      if (mTagsContainer) {
+        const tagEls = mTagsContainer.querySelectorAll('.group-tag');
+        newPerks = Array.from(tagEls).map(pill => {
+          const txtEl = pill.querySelector('.ksa-perk-text');
+          const raw = txtEl ? txtEl.innerText : pill.innerText;
+          return raw.replace(/✕/g, '').replace(/^✨\s*/, '').trim();
+        }).filter(Boolean);
+      }
+
+      if (window.mobileGroupData && window.mobileGroupData[mobKey]) {
+        if (newName) window.mobileGroupData[mobKey].name = newName;
+        if (newAge) window.mobileGroupData[mobKey].age = newAge;
+        if (newTagline) window.mobileGroupData[mobKey].tagline = newTagline;
+        if (newDesc) window.mobileGroupData[mobKey].desc = newDesc;
+        if (newPerks !== null) window.mobileGroupData[mobKey].tags = newPerks.map(p => p.startsWith('✨') ? p : `✨ ${p}`);
+      }
+      if (window.groupData && window.groupData[mobKey]) {
+        if (newName) window.groupData[mobKey].name = newName;
+        if (newAge) window.groupData[mobKey].ageRange = newAge;
+        if (newTagline) window.groupData[mobKey].tagline = newTagline;
+        if (newDesc) window.groupData[mobKey].desc = newDesc;
+        if (newPerks !== null) window.groupData[mobKey].perks = newPerks;
+      }
+    }
+  }
+
+  function enhanceGroupPerksForEditMode() {
+    if (!isEditMode || isEnhancingPerks) return;
+    isEnhancingPerks = true;
+
+    try {
+      ['groupResultName', 'groupResultAge', 'groupResultTagline', 'groupResultDesc', 'mGroupName', 'mGroupAge', 'mGroupTagline', 'mGroupDesc'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.setAttribute('contenteditable', 'true');
+          el.setAttribute('spellcheck', 'false');
+        }
+      });
+
+      const configs = [
+        { containerId: 'groupResultPerks', pillClass: 'group-tag-pill' },
+        { containerId: 'mGroupTags', pillClass: 'group-tag' }
+      ];
+
+      configs.forEach(({ containerId, pillClass }) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        container.removeAttribute('contenteditable');
+
+        container.querySelectorAll(`.${pillClass}`).forEach(pill => {
+          pill.removeAttribute('contenteditable');
+
+          let txtSpan = pill.querySelector('.ksa-perk-text');
+          let delBtn = pill.querySelector('.ksa-perk-del-btn');
+
+          if (!txtSpan) {
+            const rawText = (pill.textContent || '').replace(/✕/g, '').trim();
+            const displayTxt = rawText.startsWith('✨') ? rawText : `✨ ${rawText}`;
+            pill.innerHTML = '';
+
+            txtSpan = document.createElement('span');
+            txtSpan.className = 'ksa-perk-text';
+            txtSpan.textContent = displayTxt;
+            pill.appendChild(txtSpan);
+          }
+
+          txtSpan.setAttribute('contenteditable', 'true');
+          txtSpan.setAttribute('spellcheck', 'false');
+          txtSpan.title = '✏️ Klik om deze highlight aan te passen';
+
+          if (!txtSpan.dataset.ksaPerkBound) {
+            txtSpan.dataset.ksaPerkBound = '1';
+            txtSpan.addEventListener('input', syncCurrentGroupToData);
+            txtSpan.addEventListener('blur', () => {
+              const val = (txtSpan.innerText || '').trim();
+              if (val && !val.startsWith('✨')) {
+                txtSpan.textContent = `✨ ${val}`;
+              }
+              syncCurrentGroupToData();
+            });
+            txtSpan.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                txtSpan.blur();
+              }
+            });
+          }
+
+          if (!delBtn) {
+            delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'ksa-perk-del-btn';
+            delBtn.setAttribute('contenteditable', 'false');
+            delBtn.title = '🗑️ Verwijder deze highlight';
+            delBtn.textContent = '✕';
+            delBtn.onclick = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              pill.remove();
+              syncCurrentGroupToData();
+            };
+            pill.appendChild(delBtn);
+          }
+        });
+
+        let addBtn = container.querySelector('.ksa-btn-add-perk');
+        if (!addBtn) {
+          addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'ksa-btn-add-perk';
+          addBtn.setAttribute('contenteditable', 'false');
+          addBtn.title = '➕ Voeg een nieuwe highlight toe aan deze groep';
+          addBtn.innerHTML = '➕ Highlight toevoegen';
+          addBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const newPill = document.createElement('span');
+            newPill.className = pillClass;
+            newPill.textContent = '✨ Nieuwe highlight';
+            container.insertBefore(newPill, addBtn);
+            enhanceGroupPerksForEditMode();
+            syncCurrentGroupToData();
+
+            const newTxtSpan = newPill.querySelector('.ksa-perk-text');
+            if (newTxtSpan) {
+              newTxtSpan.focus();
+              try {
+                const range = document.createRange();
+                range.selectNodeContents(newTxtSpan);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+              } catch (err) {}
+            }
+          };
+          container.appendChild(addBtn);
+        } else if (container.lastElementChild !== addBtn) {
+          container.appendChild(addBtn);
+        }
+      });
+    } finally {
+      isEnhancingPerks = false;
+    }
+  }
+
+  function cleanupGroupPerksEditMode() {
+    isEnhancingPerks = true;
+    try {
+      document.querySelectorAll('.ksa-btn-add-perk, .ksa-perk-del-btn').forEach(el => el.remove());
+      document.querySelectorAll('.group-tag-pill, .group-tag').forEach(pill => {
+        pill.removeAttribute('contenteditable');
+        const txtSpan = pill.querySelector('.ksa-perk-text');
+        if (txtSpan) {
+          const clean = (txtSpan.innerText || '').trim();
+          pill.textContent = clean.startsWith('✨') ? clean : (clean ? `✨ ${clean}` : '');
+        }
+      });
+    } finally {
+      isEnhancingPerks = false;
+    }
+  }
+
+  function bindGroupLiveSync() {
+    window.ksaSyncCurrentGroup = syncCurrentGroupToData;
+    window.ksaEnhanceGroupPerks = enhanceGroupPerksForEditMode;
+
+    ['groupResultName', 'groupResultAge', 'groupResultTagline', 'groupResultDesc', 'mGroupName', 'mGroupAge', 'mGroupTagline', 'mGroupDesc'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener('input', syncCurrentDesktopGroup);
+      if (el && !el.dataset.ksaGroupSyncBound) {
+        el.dataset.ksaGroupSyncBound = '1';
+        el.addEventListener('input', syncCurrentGroupToData);
+        el.addEventListener('blur', syncCurrentGroupToData);
+      }
+    });
+
+    // Zorg dat bij klikken op een andere groepsknop eerst de huidige groep wordt opgeslagen en daarna de nieuwe highlights bewerkbaar worden
+    document.querySelectorAll('.quiz-pill-btn, .quiz-age-pill, .group-select-btn').forEach(btn => {
+      if (!btn.dataset.ksaPerkSwitchBound) {
+        btn.dataset.ksaPerkSwitchBound = '1';
+        btn.addEventListener('click', () => {
+          if (!isEditMode) return;
+          setTimeout(enhanceGroupPerksForEditMode, 20);
+          setTimeout(enhanceGroupPerksForEditMode, 170);
+          setTimeout(enhanceGroupPerksForEditMode, 280);
+        });
+      }
+    });
+
+    // MutationObserver op #groupResultPerks en #mGroupTags zodat elke dynamische wissel direct bewerkbaar is
+    ['groupResultPerks', 'mGroupTags'].forEach(id => {
+      const container = document.getElementById(id);
+      if (container && !container.dataset.ksaPerkObserverBound && typeof MutationObserver !== 'undefined') {
+        container.dataset.ksaPerkObserverBound = '1';
+        const obs = new MutationObserver(() => {
+          if (isEditMode && !isEnhancingPerks) {
+            enhanceGroupPerksForEditMode();
+          }
+        });
+        obs.observe(container, { childList: true });
+      }
     });
   }
 
   function disableEditMode() {
+    syncCurrentGroupToData();
     isEditMode = false;
     document.body.classList.remove('ksa-edit-mode-active');
+    cleanupGroupPerksEditMode();
     document.querySelectorAll('.cal-sticker').forEach(el => {
       const hasContent = el.textContent.trim().length > 0 || el.querySelector('img') !== null;
       if (!hasContent) el.remove();
@@ -4054,8 +4357,8 @@ const KSA_GITHUB_EDITOR_CONFIG = {
     });
 
     document.querySelectorAll('[contenteditable="true"]').forEach(el => {
-      // Sla geen teksten op die al in containers (.cal-grid, .paspoort-grid, .shortcuts-grid, ...) zitten
-      if (el.closest('#ksaTopbar, .hero-cta-group, .cal-grid, .news-grid, .paspoort-grid, .cal-list, .shortcuts-grid')) return;
+      // Sla geen teksten op die al in containers (.cal-grid, .paspoort-grid, .shortcuts-grid, ...) of groepen zitten
+      if (el.closest('#ksaTopbar, .hero-cta-group, .cal-grid, .news-grid, .paspoort-grid, .cal-list, .shortcuts-grid, #groupResultPerks, #mGroupTags, .quiz-pill-btn, .group-select-btn')) return;
       const sel = getUniqueSelector(el);
       if (sel && !isGroupManagedSelector(sel)) pageData.texts[sel] = el.innerHTML;
     });
@@ -4083,6 +4386,8 @@ const KSA_GITHUB_EDITOR_CONFIG = {
         };
       }
     });
+
+    syncCurrentGroupToData();
 
     if (window.groupData) {
       fullState.groups = {};
