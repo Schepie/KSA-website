@@ -286,13 +286,15 @@
       ".paspoort-grid": "\n            <!-- 1. Cara -->\n            <div class=\"paspoort-card gallery-item\" title=\"Bekijk paspoort van Cara\">\n              <img src=\"images/cara.jpg\" alt=\"Leidingspaspoort Cara (Kabouters)\" data-orig-src=\"images/cara.jpg\" class=\"\" title=\"📸 Klik om deze foto te vervangen vanaf je PC of GSM\" data-ksa-bound=\"1\">\n              <div class=\"paspoort-card-badge\" spellcheck=\"false\" data-ksa-badge-click-bound=\"1\" title=\"✏️ Klik om de tekst/naam van dit paspoort aan te passen\">🔍 Cara • Kabouters</div>\n            </div>\n\n            <!-- 2. Nore -->\n            <div class=\"paspoort-card gallery-item\" title=\"Bekijk paspoort van Nore • Kabouters\">\n              <img src=\"images/nore.jpg\" alt=\"Leidingspaspoort Nore (Kabouters)\" data-orig-src=\"images/nore.jpg\" class=\"\" title=\"📸 Klik om deze foto te vervangen vanaf je PC of GSM\" data-ksa-bound=\"1\">\n              <div class=\"paspoort-card-badge\" spellcheck=\"false\" data-ksa-badge-click-bound=\"1\" title=\"✏️ Klik om de tekst/naam van dit paspoort aan te passen\">🔍 Nore • Kabouters</div>\n            </div>\n\n            <!-- 3. Lien -->\n            <div class=\"paspoort-card gallery-item\" title=\"Bekijk paspoort van Lien • Sloebers\">\n              <img src=\"images/lien.jpg\" alt=\"Leidingspaspoort Lien (Sloebers)\" data-orig-src=\"images/lien.jpg\" class=\"\" title=\"📸 Klik om deze foto te vervangen vanaf je PC of GSM\" data-ksa-bound=\"1\">\n              <div class=\"paspoort-card-badge\" spellcheck=\"false\" data-ksa-badge-click-bound=\"1\" title=\"✏️ Klik om de tekst/naam van dit paspoort aan te passen\">🔍 Lien • Sloebers</div>\n            </div>\n\n            <!-- 4. Lies -->\n            <div class=\"paspoort-card gallery-item\" title=\"Bekijk paspoort van Lies • Sloebers\">\n              <img src=\"images/lies.jpg\" alt=\"Leidingspaspoort Lies (Sloebers)\" data-orig-src=\"images/lies.jpg\" class=\"\" title=\"📸 Klik om deze foto te vervangen vanaf je PC of GSM\" data-ksa-bound=\"1\">\n              <div class=\"paspoort-card-badge\" spellcheck=\"false\" data-ksa-badge-click-bound=\"1\" title=\"✏️ Klik om de tekst/naam van dit paspoort aan te passen\">🔍 Lies • Sloebers</div>\n            </div>\n\n            <!-- 5. Lotte -->\n            <div class=\"paspoort-card gallery-item\" title=\"Bekijk paspoort van Lotte • Jim\">\n              <img src=\"images/lotte.jpg\" alt=\"Leidingspaspoort Lotte (Jim)\" data-orig-src=\"images/lotte.jpg\" class=\"\" title=\"📸 Klik om deze foto te vervangen vanaf je PC of GSM\" data-ksa-bound=\"1\">\n              <div class=\"paspoort-card-badge\" spellcheck=\"false\" data-ksa-badge-click-bound=\"1\" title=\"✏️ Klik om de tekst/naam van dit paspoort aan te passen\">🔍 Lotte • Jim</div>\n            </div>\n\n            <!-- 6. Oonah -->\n            <div class=\"paspoort-card gallery-item\" title=\"Bekijk paspoort van Oonah\">\n              <img src=\"images/Oonah.jpg\" alt=\"Leidingspaspoort Oonah (Kim +16)\" data-orig-src=\"images/Oonah.jpg\" class=\"\" title=\"📸 Klik om deze foto te vervangen vanaf je PC of GSM\" data-ksa-bound=\"1\">\n              <div class=\"paspoort-card-badge\" spellcheck=\"false\" data-ksa-badge-click-bound=\"1\" title=\"✏️ Klik om de tekst/naam van dit paspoort aan te passen\">🔍 Oonah • Kim (+16)</div>\n            </div><div class=\"paspoort-card gallery-item\" title=\"Bekijk paspoort van SIM\">\n              <img src=\"images/uploads/1793742653958_sim.jpg\" alt=\"Leidingspaspoort Oonah (Kim +16)\" class=\"\" title=\"📸 Klik om deze foto te vervangen vanaf je PC of GSM\" id=\"paspoort_img_1793742632703\" data-orig-src=\"images/Oonah.jpg\" data-ksa-bound=\"1\">\n              <div class=\"paspoort-card-badge\" spellcheck=\"false\" data-ksa-badge-click-bound=\"1\" title=\"✏️ Klik om de tekst/naam van dit paspoort aan te passen\">🔍 SIM</div>\n            </div><div class=\"paspoort-card gallery-item\" title=\"Bekijk paspoort van JIM\">\n              <img src=\"images/uploads/1793742869208_WhatsApp_Image_2026-11-03_at_17.46.17__4_.jpg\" alt=\"Leidingspaspoort Oonah (Kim +16)\" class=\"\" title=\"📸 Klik om deze foto te vervangen vanaf je PC of GSM\" id=\"paspoort_img_1793742850643\" data-orig-src=\"images/uploads/1793742653958_sim.jpg\" data-ksa-bound=\"1\">\n              <div class=\"paspoort-card-badge\" spellcheck=\"false\" data-ksa-badge-click-bound=\"1\" title=\"✏️ Klik om de tekst/naam van dit paspoort aan te passen\">🔍 JIM</div>\n            </div>\n          "
     },
     "shortcutsHidden": false,
-    "topbarHidden": true
+    "topbarHidden": true,
+    "leidingGridHidden": true,
+    "paspoortShowcaseHidden": false
   },
   "banner": {
     "hidden": true,
     "targetIso": "2026-11-10T17:00:00.000Z"
   },
-  "updatedAt": "2026-11-29T11:22:54.825Z",
+  "updatedAt": "2026-11-29T11:54:11.586Z",
   "shortcutsHidden": false,
   "mobile": {
     "texts": {
@@ -370,5 +372,7 @@
     "shortcutsHidden": false,
     "topbarHidden": false
   },
-  "topbarHidden": true
+  "topbarHidden": true,
+  "leidingGridHidden": true,
+  "paspoortShowcaseHidden": false
 }
