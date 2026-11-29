@@ -2090,6 +2090,7 @@ const KSA_GITHUB_EDITOR_CONFIG = {
       '.step-circle',
       '.ravot-step-tile h5',
       '.ravot-step-tile p',
+      '#verhuring h3',
       '#verhuring p',
       '#verhuring li',
       '.contact-tile-icon',
